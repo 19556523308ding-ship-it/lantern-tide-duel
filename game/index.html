@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a duel of nine lanterns</title>
+<meta name="description" content="An original offline card duel: out-read the Keeper, win three docks, light nine lanterns.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="brand-lantern">◆</span> LANTERN&nbsp;TIDE</div>
+    <div class="hud-pill" id="round-pill">Round 1 · First to 9 lanterns</div>
+    <div class="hud-pill trump" id="trump-pill">Tonight's tide: —</div>
+    <div class="hud-actions">
+      <button id="help-btn" type="button">? How to play</button>
+      <button id="sound-btn" type="button">♪ Sound on</button>
+      <button id="new-btn" type="button">↻ New duel</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="keeper-row" class="duelist">
+      <div class="portrait keeper-portrait" aria-hidden="true"><span class="hood"></span><span class="eyes"></span></div>
+      <div class="duelist-meta">
+        <div class="duelist-name">THE KEEPER <span class="tag">opponent</span></div>
+        <div class="life-line"><span class="life-label">Life</span><div class="life-bar"><i id="keeper-life-fill"></i></div><b id="keeper-life">20</b></div>
+        <div class="lantern-line" id="keeper-lanterns" aria-label="Keeper lanterns"></div>
+      </div>
+      <div id="keeper-hand" class="hand hand-small" aria-label="Keeper hand"></div>
+      <div class="oil-box"><span>Oil</span><b id="keeper-oil">◆◆◆◆</b><small id="keeper-intent">Keeper is watching…</small></div>
+    </section>
+
+    <section id="docks" aria-label="Three docks">
+      <div class="dock" data-lane="0"><div class="dock-head"><span>Ⅰ · WEST DOCK</span><b class="dock-score"></b></div><div class="dock-cards"><div class="slot slot-keeper"></div><div class="versus">vs</div><div class="slot slot-player"></div></div><div class="dock-note"></div></div>
+      <div class="dock" data-lane="1"><div class="dock-head"><span>Ⅱ · MOON DOCK</span><b class="dock-score"></b></div><div class="dock-cards"><div class="slot slot-keeper"></div><div class="versus">vs</div><div class="slot slot-player"></div></div><div class="dock-note"></div></div>
+      <div class="dock" data-lane="2"><div class="dock-head"><span>Ⅲ · EAST DOCK</span><b class="dock-score"></b></div><div class="dock-cards"><div class="slot slot-keeper"></div><div class="versus">vs</div><div class="slot slot-player"></div></div><div class="dock-note"></div></div>
+    </section>
+
+    <div id="banner" role="status"></div>
+
+    <section id="player-row" class="duelist">
+      <div class="portrait player-portrait" aria-hidden="true"><span class="scarf"></span><span class="eyes"></span></div>
+      <div class="duelist-meta">
+        <div class="duelist-name">YOU <span class="tag tag-you">lantern-bearer</span></div>
+        <div class="life-line"><span class="life-label">Life</span><div class="life-bar you"><i id="player-life-fill"></i></div><b id="player-life">20</b></div>
+        <div class="lantern-line" id="player-lanterns" aria-label="Your lanterns"></div>
+      </div>
+      <div id="player-hand" class="hand" aria-label="Your hand"></div>
+      <div class="oil-box"><span>Your oil</span><b id="player-oil">◆◆◆◆</b><small id="deck-count">Deck 24 · Discard 0</small></div>
+    </section>
+
+    <section id="controls">
+      <div id="prompt">Pick a card, then a dock.</div>
+      <div class="control-buttons">
+        <button id="redraw-btn" type="button">⇄ Redraw hand <kbd>R</kbd></button>
+        <button id="pass-btn" type="button">Pass <kbd>Space</kbd></button>
+        <button id="resolve-btn" type="button" class="primary">Light the docks ▸</button>
+      </div>
+      <div id="log" aria-live="polite"></div>
+    </section>
+  </main>
+</div>
+
+<div id="overlay"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
